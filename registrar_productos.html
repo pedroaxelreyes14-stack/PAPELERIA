@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrar Productos</title>
+    <style>
+        body{max-width:550px;margin:30px auto;font-family:Arial;background:#f0f4f8;padding:20px;}
+        form{background:white;padding:25px;border-radius:8px;box-shadow:0 2px 5px rgba(0,0,0,0.1);}
+        input,textarea{width:100%;padding:10px;margin:8px 0;border-radius:5px;border:1px solid #ccc;}
+        input[type="file"]{padding:5px;}
+        button{background:#2980b9;color:white;border:none;padding:12px;width:100%;border-radius:5px;font-weight:bold;cursor:pointer;}
+    </style>
+</head>
+<body>
+    <h2>Registrar Nuevo Producto</h2>
+    <form method="POST" enctype="multipart/form-data">
+        <label>Nombre del producto:</label>
+        <input type="text" name="nombre_producto" required>
+        
+        <label>Descripción:</label>
+        <textarea name="descripcion" rows="3"></textarea>
+        
+        <label>Precio unitario ($):</label>
+        <input type="number" step="0.01" name="precio_unitario" required>
+        
+        <label>Stock actual:</label>
+        <input type="number" name="stock_actual" min="0" required>
+        
+        <label>Unidad de medida:</label>
+        <input type="text" name="unidad_medida" placeholder="ej: pieza, paquete, caja" required>
+
+        <!-- 📸 Nuevo campo para subir imagen -->
+        <label>Imagen del producto:</label>
+        <input type="file" name="imagen" accept="image/*">
+        <small style="color:#666;">Formatos permitidos: JPG, PNG, GIF. Opcional</small>
+        
+        <button type="submit" style="margin-top:15px;">Guardar Producto</button>
+    </form>
+    <br><a href="index.html">Volver al catálogo</a>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Realizar Venta - Papelería Reyes</title>
+    <style>
+        *{font-family:Arial,sans-serif;margin:0;padding:0;box-sizing:border-box;}
+        body{background:#f0f4f8;padding:20px;max-width:900px;margin:0 auto;}
+        .contenedor{background:white;padding:30px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.1);}
+        h2{color:#2c3e50;margin-bottom:25px;}
+        .fila{display:flex;flex-wrap:wrap;gap:15px;align-items:center;margin:10px 0;}
+        select, input{padding:8px 10px;border:1px solid #ccc;border-radius:4px;font-size:15px;}
+        button{padding:9px 14px;border:none;border-radius:4px;cursor:pointer;font-weight:bold;}
+        .btn-verde{background:#27ae60;color:white;}
+        .btn-verde:hover{background:#219653;}
+        .btn-rojo{background:#e74c3c;color:white;}
+        .btn-rojo:hover{background:#c0392b;}
+        hr{margin:25px 0;border:none;border-top:1px solid #eee;}
+        #total{font-size:24px;font-weight:bold;color:#27ae60;margin:20px 0;}
+        a{text-decoration:none;color:#2980b9;font-weight:bold;}
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <h2>Registrar Venta</h2>
+
+        <form method="POST" id="formVenta">
+            <div class="fila">
+                <label>Vendedor/Usuario:</label>
+                <select name="id_usuario" required>
+                    <option value="">Seleccione...</option>
+                </select>
+
+                <label>Forma de pago:</label>
+                <select name="forma_pago" required>
+                    <option value="Efectivo">Efectivo</option>
+                    <option value="Tarjeta">Tarjeta</option>
+                    <option value="Transferencia">Transferencia</option>
+                </select>
+            </div>
+
+            <hr>
+
+            <h4>Agregar Productos</h4>
+            <div id="bloque_productos">
+                <div class="fila fila-producto">
+                    <select name="id_producto[]" class="sel-producto" onchange="cargarPrecioProducto(this)">
+                        <option value="">Seleccionar producto</option>
+                    </select>
+                    Cantidad: <input type="number" name="cant_prod[]" min="1" value="1" oninput="calcularTotal()">
+                    <input type="hidden" name="precio_prod[]" class="precio-prod" value="0">
+                    <button type="button" class="btn-rojo" onclick="quitarFila(this)">X</button>
+                </div>
+            </div>
+            <button type="button" class="btn-verde" onclick="agregarProducto()">+ Otro producto</button>
+
+            <hr>
+
+            <h4>Agregar Servicios</h4>
+            <div id="bloque_servicios">
+                <div class="fila fila-servicio">
+                    <select name="id_servicio[]" class="sel-servicio" onchange="cargarPrecioServicio(this)">
+                        <option value="">Seleccionar servicio</option>
+                    </select>
+                    Cantidad: <input type="number" name="cant_serv[]" min="1" value="1" oninput="calcularTotal()">
+                    Precio: <input type="number" step="0.01" name="precio_serv[]" class="precio-serv" value="0" readonly>
+                    <button type="button" class="btn-rojo" onclick="quitarFila(this)">X</button>
+                </div>
+            </div>
+            <button type="button" class="btn-verde" onclick="agregarServicio()">+ Otro servicio</button>
+
+            <div id="total">Total: $0.00 MXN</div>
+            <input type="hidden" name="total_final" id="input_total" value="0">
+
+            <button type="submit" name="finalizar" class="btn-verde" style="width:100%;margin-top:20px;font-size:17px;">✅ Finalizar Venta</button>
+        </form>
+
+        <br><a href="index.html">⬅️ Volver al inicio</a>
+    </div>
+
+    <script>
+    </script>
+</body>
+</html>

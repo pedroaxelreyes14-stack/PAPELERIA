@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrar Usuarios</title>
+    <style>body{max-width:500px;margin:30px auto;font-family:Arial;background:#f0f4f8;padding:20px;} form{background:white;padding:25px;border-radius:8px;} input,select{width:100%;padding:10px;margin:8px 0;} button{background:#27ae60;color:white;padding:12px;width:100%;border:none;border-radius:5px;cursor:pointer;}</style>
+</head>
+<body>
+    <h2>Registrar Usuario</h2>
+    <form method="POST">
+        <label>Nombre completo:</label>
+        <input type="text" name="nombre_completo" required>
+        <label>Correo electrónico:</label>
+        <input type="email" name="correo" required>
+        <label>Contraseña:</label>
+        <input type="password" name="contrasena" required>
+        <label>Rol:</label>
+        <select name="rol">
+            <option value="Vendedor">Vendedor</option>
+            <option value="Administrador">Administrador</option>
+        </select>
+        <button type="submit">Guardar Usuario</button>
+    </form>
+    <br><a href="index.html">Volver</a>
+</body>
+</html>
